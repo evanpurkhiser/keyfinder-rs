@@ -1,0 +1,27 @@
+[package]
+name = "keyfinder"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "keyfinder"
+path = "src/lib.rs"
+
+[[bin]]
+name = "keyfinder-cli"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[dependencies]
+libkeyfinder-sys = "0.1.0"
+anyhow = "1.0"
+ffmpeg-next = "8.0"
+
+[dependencies.clap]
+version = "4"
+features = ["derive"]
+optional = true
+
+[features]
+default = []
+cli = ["clap"]
